@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyderabad Study Circle (HSC) | UPSC, TGPSC & Competitive Exam Coaching</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --hsc-navy: #0c2340;
+      --hsc-royal: #163a6b;
+      --hsc-saffron: #e65100;
+      --hsc-saffron-hover: #bf360c;
+      --hsc-gold: #f59e0b;
+      --bg-light: #f4f6f9;
+      --bg-white: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #dbe2ea;
+      --radius: 10px;
+      --shadow: 0 4px 16px rgba(12, 35, 64, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* TOP UTILITY STRIP */
+    .top-strip {
+      background: var(--hsc-navy);
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      padding: 0.45rem 1.5rem;
+    }
+    .top-strip-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .top-strip a { color: #fbbf24; text-decoration: none; font-weight: 600; }
+
+    /* INSTITUTIONAL HEADER */
+    .main-header {
+      background: var(--bg-white);
+      border-bottom: 3px solid var(--hsc-saffron);
+      padding: 1rem 1.5rem;
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 1rem; }
+    .emblem-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--hsc-navy) 0%, var(--hsc-royal) 100%);
+      border: 3px solid var(--hsc-gold);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Merriweather', serif;
+      font-weight: 900;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+    .emblem-circle span { font-size: 0.55rem; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--hsc-gold); letter-spacing: 0.5px; }
+    .title-block h1 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.7rem;
+      color: var(--hsc-navy);
+      line-height: 1.15;
+    }
+    .title-block p {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--hsc-saffron);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-top: 0.2rem;
+    }
+
+    .header-cta { display: flex; gap: 0.75rem; align-items: center; }
+    .btn-enquire {
+      background: var(--hsc-saffron);
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1.35rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-enquire:hover { background: var(--hsc-saffron-hover); }
+    .btn-admin-toggle {
+      background: #f1f5f9;
+      color: var(--hsc-navy);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* NAVIGATION BAR */
+    .nav-bar {
+      background: var(--hsc-royal);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      padding: 0 1rem;
+    }
+    .nav-inner a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.85rem 1.15rem;
+      transition: background 0.2s;
+    }
+    .nav-inner a:hover, .nav-inner a.active {
+      background: var(--hsc-saffron);
+    }
+
+    /* LIVE NEWS TICKER */
+    .ticker-bar {
+      background: #fff8eb;
+      border-bottom: 1px solid #fde68a;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .ticker-label {
+      background: #b45309;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.5rem 1.2rem;
+      text-transform: uppercase;
+      white-space: nowrap;
+      z-index: 2;
+    }
+    .ticker-track {
+      white-space: nowrap;
+      padding: 0.45rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #78350f;
+      animation: marquee 28s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    @keyframes marquee {
+      0% { transform: translateX(40%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* HERO BANNER */
+    .hero {
+      background: linear-gradient(120deg, rgba(12, 35, 64, 0.94) 0%, rgba(22, 58, 107, 0.88) 100%),
+                  radial-gradient(circle at top right, #e65100, transparent 60%);
+      color: #fff;
+      padding: 3.5rem 1.5rem;
+    }
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (max-width: 860px) { .hero-inner { grid-template-columns: 1fr; } }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid var(--hsc-gold);
+      color: #fde68a;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .hero h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 2.3rem;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      margin-bottom: 1.75rem;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      padding-top: 1.25rem;
+    }
+    .stat-box strong { display: block; font-size: 1.55rem; color: var(--hsc-gold); }
+    .stat-box span { font-size: 0.8rem; color: #e2e8f0; }
+
+    /* QUICK ENQUIRY CARD IN HERO */
+    .hero-form-card {
+      background: #fff;
+      color: var(--text-main);
+      padding: 1.75rem;
+      border-radius: var(--radius);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+      border-top: 4px solid var(--hsc-saffron);
+    }
+    .hero-form-card h3 {
+      color: var(--hsc-navy);
+      font-size: 1.2rem;
+      margin-bottom: 0.25rem;
+    }
+    .hero-form-card p { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .form-field { margin-bottom: 0.85rem; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-full {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--hsc-navy);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-full:hover { background: var(--hsc-saffron); }
+
+    /* MAIN CONTENT GRID (LEFT COURSES + RIGHT NOTICE BOARD) */
+    .main-container {
+      max-width: 1240px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 920px) { .main-container { grid-template-columns: 1fr; } }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+    .section-heading h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.35rem;
+      color: var(--hsc-navy);
+    }
+
+    /* COURSE CARDS */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 2.5rem;
+    }
+    .course-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 4px solid var(--hsc-royal);
+    }
+    .course-tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+      width: fit-content;
+    }
+    .course-card h3 { font-size: 1.08rem; color: var(--hsc-navy); margin-bottom: 0.45rem; }
+    .course-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .course-meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      background: #f8fafc;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+    }
+    .btn-card-outline {
+      background: transparent;
+      border: 1.5px solid var(--hsc-royal);
+      color: var(--hsc-royal);
+      padding: 0.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-card-outline:hover { background: var(--hsc-royal); color: #fff; }
+
+    /* NOTICE BOARD WIDGET */
+    .notice-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 1.75rem;
+    }
+    .notice-header {
+      background: var(--hsc-navy);
+      color: #fff;
+      padding: 0.85rem 1.25rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .notice-list { list-style: none; }
+    .notice-list li {
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.88rem;
+    }
+    .notice-list li:last-child { border-bottom: none; }
+    .notice-date {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--hsc-saffron);
+      margin-bottom: 0.15rem;
+    }
+    .badge-new {
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.65rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      margin-left: 0.4rem;
+      font-weight: 800;
+    }
+
+    /* STUDY MATERIAL & DOWNLOADS */
+    .resource-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 0.85rem 1.15rem;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+    }
+    .resource-item strong { font-size: 0.9rem; color: var(--hsc-navy); display: block; }
+    .resource-item span { font-size: 0.78rem; color: var(--text-muted); }
+    .btn-dl {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* DIRECTOR & ACHIEVERS STRIP */
+    .achievers-section {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 1.5rem;
+      margin-top: 2rem;
+    }
+    .achievers-inner { max-width: 1240px; margin: 0 auto; }
+    .achiever-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .achiever-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .avatar-initials {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--hsc-navy);
+      color: var(--hsc-gold);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--hsc-navy);
+      color: #cbd5e1;
+      padding: 3rem 1.5rem 1.5rem;
+    }
+    .footer-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .footer-grid h4 { color: #fff; margin-bottom: 0.85rem; font-size: 1rem; }
+    .footer-grid p, .footer-grid li { font-size: 0.86rem; margin-bottom: 0.45rem; list-style: none; }
+    .footer-grid a { color: #cbd5e1; text-decoration: none; }
+    .footer-grid a:hover { color: var(--hsc-gold); }
+    .footer-bottom {
+      text-align: center;
+      font-size: 0.82rem;
+      padding-top: 1.25rem;
+      color: #94a3b8;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 35, 64, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1rem;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 540px;
+      width: 100%;
+      padding: 1.75rem;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP UTILITY BAR -->
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <div>📍 Ashok Nagar X Roads / Domalguda, Hyderabad, Telangana • Regd. Educational Trust</div>
+      <div>📞 Admissions Helpline: <a href="tel:+914027661234">+91 40-2766-1234</a> | ✉️ <a href="mailto:info@hyderabadstudycircle.net">info@hyderabadstudycircle.net</a></div>
+    </div>
+  </div>
+
+  <!-- INSTITUTIONAL HEADER -->
+  <header class="main-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="emblem-circle">
+          HSC
+          <span>EST. HYD</span>
+        </div>
+        <div class="title-block">
+          <h1>Hyderabad Study Circle</h1>
+          <p>Premier Institute for UPSC Civil Services, TGPSC Group-I & II</p>
+        </div>
+      </div>
+
+      <div class="header-cta">
+        <button class="btn-enquire" onclick="openAdmissionModal('General Enquiry')">📝 Online Admission 2026–27</button>
+        <button class="btn-admin-toggle" onclick="openAdminModal()">⚙️ Admin Desk</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION MENU -->
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <a href="#home" class="active">Home</a>
+      <a href="#courses">Courses & Batches</a>
+      <a href="#notifications">Notifications</a>
+      <a href="#materials">Current Affairs & PDFs</a>
+      <a href="#achievers">Results & Toppers</a>
+      <a href="#contact">Contact Campus</a>
+    </div>
+  </nav>
+
+  <!-- SCROLLING NOTIFICATION TICKER -->
+  <div class="ticker-bar">
+    <div class="ticker-label">Latest Updates</div>
+    <div class="ticker-track" id="live-ticker">
+      🔴 Admissions Open for UPSC CSE 2027 Prelims-cum-Mains Integrated Batch • 🟠 TGPSC Group-I Mains Test Series & Answer Writing Mentorship Starting Next Monday • 🟢 Free Weekly Current Affairs Magazine & Telangana Socio-Economic Outlook PDF Available Below
+    </div>
+  </div>
+
+  <!-- HERO BANNER -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-badge">🏛️ Empowering Civil Servants from Telangana & Andhra Pradesh</span>
+        <h2>Focused Guidance, Structured Mentorship & Proven Results</h2>
+        <p>
+          Hyderabad Study Circle provides disciplined classroom coaching, daily answer-writing evaluation, library reading rooms, and personalized faculty mentorship for UPSC Civil Services and State Public Service Commission examinations.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong>450+</strong>
+            <span>Selections in UPSC & Group-I</span>
+          </div>
+          <div class="stat-box">
+            <strong>24×7</strong>
+            <span>Dedicated Reading Hall</span>
+          </div>
+          <div class="stat-box">
+            <strong>1:1</strong>
+            <span>Mains Answer Evaluation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK CALLBACK FORM -->
+      <div class="hero-form-card">
+        <h3>Request Free Counselling & Demo Class</h3>
+        <p>Speak with our senior academic counselors regarding batch schedules and fee structure.</p>
+        <form onsubmit="handleQuickEnquiry(event)">
+          <div class="form-field">
+            <input type="text" id="eq-name" required placeholder="Full Name of Aspirant *" />
+          </div>
+          <div class="form-field">
+            <input type="tel" id="eq-phone" required placeholder="Mobile Number (10 digits) *" />
+          </div>
+          <div class="form-field">
+            <select id="eq-course" required>
+              <option value="">Select Target Examination *</option>
+              <option value="UPSC CSE Prelims + Mains">UPSC Civil Services (Prelims + Mains)</option>
+              <option value="TGPSC Group-I Services">TGPSC Group-I Services</option>
+              <option value="TGPSC Group-II & III">TGPSC Group-II & III</option>
+              <option value="Mains Test Series">Mains Answer Writing & Test Series</option>
+              <option value="Reading Room Membership">Library / Reading Room Facility</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-full">Register for Free Demo Class</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN TWO-COLUMN BODY -->
+  <div class="main-container">
+
+    <!-- LEFT COLUMN: COURSES & STUDY RESOURCES -->
+    <div>
+      <section id="courses">
+        <div class="section-heading">
+          <h2>Classroom & Test Series Programs</h2>
+          <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Offline & Live-Online</span>
+        </div>
+
+        <div class="course-grid" id="courses-grid">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- CURRENT AFFAIRS & DOWNLOADS -->
+      <section id="materials">
+        <div class="section-heading">
+          <h2>Free Study Material & Current Affairs</h2>
+          <span style="font-size:0.82rem; color:var(--hsc-saffron); font-weight:700;">Updated Weekly</span>
+        </div>
+
+        <div id="resources-list">
+          <div class="resource-item">
+            <div>
+              <strong>Monthly Current Affairs Compendium (Polity, Economy & IR)</strong>
+              <span>Compiled for UPSC Prelims & Mains • PDF Format</span>
+            </div>
+            <button class="btn-dl" onclick="alert('Downloading Current Affairs Compendium PDF...')">Download PDF ↓</button>
+          </div>
+          <div class="resource-item">
+            <div>
+              <strong>Telangana Movement, History & State Formation Notes</strong>
+              <span>Comprehensive Module for TGPSC Group-I & Group-II</span>
+            </div>
+            <button class="btn-dl" onclick="alert('Downloading Telangana History Module PDF...')">Download PDF ↓</button>
+          </div>
+          <div class="resource-item">
+            <div>
+              <strong>Daily Mains Answer Writing Practice Questions (GS Paper I–IV)</strong>
+              <span>Includes Model Structure & Previous Topper Copies</span>
+            </div>
+            <button class="btn-dl" onclick="alert('Downloading Mains Practice Booklet PDF...')">Download PDF ↓</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN: NOTICE BOARD & CAMPUS INFO -->
+    <aside id="notifications">
+      <div class="notice-box">
+        <div class="notice-header">
+          <span>📢 Notice Board & Notifications</span>
+          <span style="font-size:0.75rem; background:rgba(255,255,255,0.18); padding:0.15rem 0.5rem; border-radius:4px;">Live</span>
+        </div>
+        <ul class="notice-list" id="notice-board-list">
+          <!-- Rendered dynamically via JS -->
+        </ul>
+      </div>
+
+      <div class="notice-box">
+        <div class="notice-header" style="background:var(--hsc-royal);">
+          <span>🏛️ Campus Facilities</span>
+        </div>
+        <ul class="notice-list">
+          <li><strong>Air-Conditioned Reading Hall:</strong> Quiet study cubicles open 6:00 AM to 11:00 PM with high-speed Wi-Fi and newspaper archive.</li>
+          <li><strong>Micro-Batch Mentorship:</strong> Limited batch strength ensuring direct interaction with subject experts.</li>
+          <li><strong>Weekly Prelims Mock Drills:</strong> OMR-based Sunday tests with All-India/State percentile ranking.</li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ACHIEVERS & FACULTY HIGHLIGHTS -->
+  <section class="achievers-section" id="achievers">
+    <div class="achievers-inner">
+      <div class="section-heading">
+        <h2>Recent Selections & Roll of Honour</h2>
+        <span style="font-size:0.85rem; color:var(--text-muted);">Pride of Hyderabad Study Circle</span>
+      </div>
+
+      <div class="achiever-cards">
+        <div class="achiever-card">
+          <div class="avatar-initials">SR</div>
+          <h4>S. Raghavendra</h4>
+          <p style="color:var(--hsc-saffron); font-weight:700; font-size:0.85rem;">UPSC CSE – AIR 118</p>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.3rem;">Foundation & Mains Test Series</p>
+        </div>
+        <div class="achiever-card">
+          <div class="avatar-initials">KP</div>
+          <h4>K. Priyanka Reddy</h4>
+          <p style="color:var(--hsc-saffron); font-weight:700; font-size:0.85rem;">TGPSC Group-I – Deputy Collector</p>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.3rem;">Integrated Classroom Program</p>
+        </div>
+        <div class="achiever-card">
+          <div class="avatar-initials">MA</div>
+          <h4>Mohammed Aarif</h4>
+          <p style="color:var(--hsc-saffron); font-weight:700; font-size:0.85rem;">UPSC CSE – AIR 246</p>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.3rem;">Mains Mentorship & Essay</p>
+        </div>
+        <div class="achiever-card">
+          <div class="avatar-initials">VD</div>
+          <h4>V. Deepika</h4>
+          <p style="color:var(--hsc-saffron); font-weight:700; font-size:0.85rem;">TGPSC Group-I – DSP</p>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.3rem;">Telangana Economy & Polity</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div>
+        <h4>Hyderabad Study Circle</h4>
+        <p>Dedicated to nurturing ethical, competent administrators through rigorous academic training and conceptual clarity.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#courses">UPSC Foundation Courses</a></li>
+          <li><a href="#courses">TGPSC Group-I & II Batches</a></li>
+          <li><a href="#materials">Current Affairs PDFs</a></li>
+          <li><a href="#achievers">Toppers' Strategy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Campus Address</h4>
+        <p>📍 Near Ashok Nagar X Roads, Domalguda, Hyderabad – 500029, Telangana</p>
+        <p>📞 +91 40-2766-1234 / +91 98490-00000</p>
+        <p>🕒 Office Hours: Mon – Sun, 8:00 AM – 8:00 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Hyderabad Study Circle (hyderabadstudycircle.net). All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- ADMISSION ENQUIRY MODAL -->
+  <div class="modal-overlay" id="admission-modal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 style="color:var(--hsc-navy);">Course Registration / Enquiry</h3>
+        <button onclick="closeModal('admission-modal')" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+      </div>
+      <form onsubmit="handleModalAdmission(event)">
+        <div class="form-field">
+          <label style="font-size:0.82rem; font-weight:700;">Selected Course</label>
+          <input type="text" id="modal-course-name" readonly style="background:#f8fafc; font-weight:700;" />
+        </div>
+        <div class="form-field">
+          <label style="font-size:0.82rem; font-weight:700;">Candidate Full Name *</label>
+          <input type="text" id="modal-cand-name" required placeholder="Enter your full name" />
+        </div>
+        <div class="form-field">
+          <label style="font-size:0.82rem; font-weight:700;">Mobile Number *</label>
+          <input type="tel" id="modal-cand-phone" required placeholder="Enter 10-digit mobile number" />
+        </div>
+        <div class="form-field">
+          <label style="font-size:0.82rem; font-weight:700;">Preferred Mode</label>
+          <select id="modal-cand-mode">
+            <option value="Offline Classroom (Hyderabad)">Offline Classroom (Hyderabad)</option>
+            <option value="Live Online Classes">Live Online Classes</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-full" style="background:var(--hsc-saffron);">Submit Registration</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN CONTENT MANAGER MODAL -->
+  <div class="modal-overlay" id="admin-modal">
+    <div class="modal-box" style="max-width:650px;">
+      <div class="modal-top">
+        <h3 style="color:var(--hsc-navy);">⚙️ HSC Admin Notice & Batch Manager</h3>
+        <button onclick="closeModal('admin-modal')" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+      </div>
+
+      <h4 style="font-size:0.95rem; margin-bottom:0.5rem; color:var(--hsc-royal);">Post New Notice Board Announcement</h4>
+      <form onsubmit="handleAddNotice(event)" style="margin-bottom:1.5rem;">
+        <div class="form-field">
+          <input type="text" id="new-notice-title" required placeholder="e.g. TGPSC Group-I Prelims Answer Key Discussion at 5 PM" />
+        </div>
+        <button type="submit" class="btn-full" style="background:var(--hsc-saffron);">Publish Notice Live</button>
+      </form>
+
+      <h4 style="font-size:0.95rem; margin-bottom:0.5rem; color:var(--hsc-royal);">Recent Student Enquiries (<span id="enq-count">0</span>)</h4>
+      <div id="admin-enquiries-list" style="max-height:220px; overflow-y:auto; border:1px solid var(--border); border-radius:6px; padding:0.75rem; font-size:0.85rem;">
+        No enquiries submitted yet.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_NOTICES = 'HSC_NOTICES_V1';
+    const STORAGE_ENQUIRIES = 'HSC_ENQUIRIES_V1';
+
+    const DEFAULT_COURSES = [
+      {
+        tag: "UPSC CSE 2027",
+        title: "Prelims-cum-Mains Integrated Foundation",
+        desc: "Comprehensive coverage of GS Papers I–IV, CSAT, Essay, and NCERT fundamentals with weekly objective & descriptive tests.",
+        schedule: "Duration: 11 Months • Morning & Evening Batches"
+      },
+      {
+        tag: "TGPSC GROUP-I",
+        title: "Telangana Group-I Comprehensive Batch",
+        desc: "Specialized coaching covering Telangana History, Movement, Economy, Geography, Indian Polity, and General Science.",
+        schedule: "Duration: 8 Months • Bilingual (English & Telugu)"
+      },
+      {
+        tag: "MAINS MENTORSHIP",
+        title: "Daily Answer Writing & Mains Test Series",
+        desc: "32 full-length and sectional tests with line-by-line evaluation within 72 hours and one-on-one feedback sessions.",
+        schedule: "Starts Every Monday • Online & Offline"
+      },
+      {
+        tag: "TGPSC GROUP-II & III",
+        title: "Group-II & Group-III Intensive Crash Course",
+        desc: "Exam-oriented syllabus completion, rapid revision handouts, and 25 grand mock tests modeled on latest commission pattern.",
+        schedule: "Duration: 5 Months • Weekend & Regular Batches"
+      }
+    ];
+
+    const DEFAULT_NOTICES = [
+      { date: "30 Nov 2026", text: "Admissions open for UPSC CSE 2027 Foundation Batch (Morning 7:30 AM & Evening 5:30 PM).", isNew: true },
+      { date: "28 Nov 2026", text: "All-India Free Open Mock Test for UPSC Prelims GS Paper-I this Sunday at 9:30 AM.", isNew: true },
+      { date: "24 Nov 2026", text: "TGPSC Group-I Mains Ethics & Essay Workshop registration link activated.", isNew: false },
+      { date: "19 Nov 2026", text: "Updated Library Reading Room passes issued for existing test-series students.", isNew: false }
+    ];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCourses();
+      renderNotices();
+      renderAdminEnquiries();
+    });
+
+    function renderCourses() {
+      const grid = document.getElementById("courses-grid");
+      grid.innerHTML = DEFAULT_COURSES.map(c => `
+        <div class="course-card">
+          <div>
+            <span class="course-tag">${c.tag}</span>
+            <h3>${c.title}</h3>
+            <p>${c.desc}</p>
+          </div>
+          <div>
+            <div class="course-meta">🗓️ ${c.schedule}</div>
+            <button class="btn-card-outline" style="width:100%;" onclick="openAdmissionModal('${c.title}')">Enquire / Enroll →</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderNotices() {
+      const notices = JSON.parse(localStorage.getItem(STORAGE_NOTICES) || "null") || DEFAULT_NOTICES;
+      const list = document.getElementById("notice-board-list");
+      list.innerHTML = notices.map(n => `
+        <li>
+          <span class="notice-date">${n.date}</span>
+          ${n.isNew ? '<span class="badge-new">NEW</span>' : ''}
+          <div>${n.text}</div>
+        </li>
+      `).join("");
+    }
+
+    function openAdmissionModal(courseName) {
+      document.getElementById("modal-course-name").value = courseName;
+      document.getElementById("admission-modal").classList.add("active");
+    }
+
+    function openAdminModal() {
+      renderAdminEnquiries();
+      document.getElementById("admin-modal").classList.add("active");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("active");
+    }
+
+    function saveEnquiry(record) {
+      const existing = JSON.parse(localStorage.getItem(STORAGE_ENQUIRIES) || "[]");
+      existing.unshift(record);
+      localStorage.setItem(STORAGE_ENQUIRIES, JSON.stringify(existing));
+    }
+
+    function handleQuickEnquiry(e) {
+      e.preventDefault();
+      saveEnquiry({
+        name: document.getElementById("eq-name").value.trim(),
+        phone: document.getElementById("eq-phone").value.trim(),
+        course: document.getElementById("eq-course").value,
+        date: new Date().toLocaleDateString()
+      });
+      alert("✅ Thank you! Our academic counselor at Hyderabad Study Circle will call you shortly.");
+      e.target.reset();
+    }
+
+    function handleModalAdmission(e) {
+      e.preventDefault();
+      saveEnquiry({
+        name: document.getElementById("modal-cand-name").value.trim(),
+        phone: document.getElementById("modal-cand-phone").value.trim(),
+        course: document.getElementById("modal-course-name").value + " (" + document.getElementById("modal-cand-mode").value + ")",
+        date: new Date().toLocaleDateString()
+      });
+      closeModal("admission-modal");
+      alert("✅ Registration received! Batch schedule details have been logged.");
+      e.target.reset();
+    }
+
+    function handleAddNotice(e) {
+      e.preventDefault();
+      const text = document.getElementById("new-notice-title").value.trim();
+      const notices = JSON.parse(localStorage.getItem(STORAGE_NOTICES) || "null") || [...DEFAULT_NOTICES];
+      notices.unshift({
+        date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+        text,
+        isNew: true
+      });
+      localStorage.setItem(STORAGE_NOTICES, JSON.stringify(notices));
+      renderNotices();
+      e.target.reset();
+      alert("✅ New notification published to the Notice Board!");
+    }
+
+    function renderAdminEnquiries() {
+      const enquiries = JSON.parse(localStorage.getItem(STORAGE_ENQUIRIES) || "[]");
+      document.getElementById("enq-count").innerText = enquiries.length;
+      const box = document.getElementById("admin-enquiries-list");
+      if (enquiries.length === 0) {
+        box.innerHTML = "No student enquiries submitted yet.";
+        return;
+      }
+      box.innerHTML = enquiries.map(q => `
+        <div style="padding:0.5rem 0; border-bottom:1px solid #f1f5f9;">
+          <strong>${q.name}</strong> (${q.phone}) — <span style="color:var(--hsc-saffron); font-weight:700;">${q.course}</span>
+          <small style="color:#64748b; display:block;">Submitted on ${q.date}</small>
+        </div>
+      `).join("");
+    }
+  </script>
+</body>
+</html>
